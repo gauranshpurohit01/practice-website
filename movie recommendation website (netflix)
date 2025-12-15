@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieHub - Your Movie Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+    }
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #222;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #f39c12;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 5px 10px;
+    }
+    nav ul li a:hover {
+      background-color: #f39c12;
+      border-radius: 5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100vh;
+      padding: 100px 5%;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .hero-text a {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: #f39c12;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .hero-img {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-img svg {
+      width: 300px;
+      height: 300px;
+      animation: float 3s infinite ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    
+    section {
+      padding: 100px 5%;
+    }
+    #trending, #popular, #reviews, #footer {
+      min-height: 100vh;
+    }
+    
+
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons img {
+      width: 70px;
+      height: 70px;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover img {
+      transform: scale(1.2);
+      filter: drop-shadow(0 0 5px #f39c12);
+    }
+
+    
+    #footer a {
+      color: #f39c12;
+      text-decoration: none;
+    }
+
+    #footer a:hover {
+      text-decoration: underline;
+    }
+
+    
+    .back-to-top {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .back-to-top a {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background-color: #fff;
+      color: #000;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-to-top a:hover {
+      background-color: #f39c12;
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MovieHub</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#popular">Popular</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Welcome to MovieHub</h1>
+      <p>Your ultimate movie discovery platform</p>
+      <a href="#trending">Explore Trending Movies</a>
+<a href="#hero" style="display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background-color: #f39c12; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">Explore Hero Section</a>
+<a href="#popular" style="display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background-color: #f39c12; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">Explore Popular Shows</a>
+<a href="#reviews" style="display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background-color: #f39c12; color: #000; text-decoration: none; border-radius: 5px; font-weight: bold;">Explore User Reviews</a>
+
+    </div>
+    <div class="hero-img">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#f39c12">
+        <circle cx="32" cy="32" r="30" stroke="#fff" stroke-width="2" />
+        <polygon points="25,18 48,32 25,46" fill="#fff" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Placeholder Sections -->
+  <section id="trending">
+    <h2>Trending Movies</h2>
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      <!-- Movie 1 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SY679_.jpg" alt="Inception" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>Inception</h3>
+          <p>A mind-bending thriller directed by Christopher Nolan that explores dream invasion and manipulation. Stars Leonardo DiCaprio.</p>
+          <p><strong>Duration:</strong> 2h 28min</p>
+        </div>
+      </div>
+  
+      <!-- Movie 2 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/51NiGlapXlL._AC_.jpg" alt="The Dark Knight" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>The Dark Knight</h3>
+          <p>Batman faces off against the Joker, Gotham's most notorious criminal mastermind, in this dark, action-packed masterpiece.</p>
+          <p><strong>Duration:</strong> 2h 32min</p>
+        </div>
+      </div>
+  
+      <!-- Movie 3 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SY679_.jpg" alt="Interstellar" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>Interstellar</h3>
+          <p>In a future where Earth is becoming uninhabitable, a team of astronauts travels through a wormhole in search of a new home.</p>
+          <p><strong>Duration:</strong> 2h 49min</p>
+        </div>
+      </div>
+  
+      <!-- Movie 4 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/81G+G7wLlFL._AC_SL1500_.jpg" alt="Avengers: Endgame" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>Avengers: Endgame</h3>
+          <p>The Avengers assemble once more in a final attempt to reverse Thanos' snap and save the universe in this epic conclusion.</p>
+          <p><strong>Duration:</strong> 3h 1min</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <section id="popular">
+    <h2>Popular Shows</h2>
+    <div style="display: flex; flex-direction: column; gap: 2rem;">
+      <!-- Show 1 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/81+uZMX8LwL._AC_SL1500_.jpg" alt="Stranger Things" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>Stranger Things</h3>
+          <p>When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.</p>
+          <p><strong>Genre:</strong> Sci-Fi, Thriller<br><strong>Seasons:</strong> 4<br><strong>Episodes:</strong> 34</p>
+        </div>
+      </div>
+  
+      <!-- Show 2 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/91kFYg4fX3L._SL1500_.jpg" alt="Breaking Bad" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>Breaking Bad</h3>
+          <p>A high school chemistry teacher turned methamphetamine producer partners with a former student to secure his family's future.</p>
+          <p><strong>Genre:</strong> Crime, Drama<br><strong>Seasons:</strong> 5<br><strong>Episodes:</strong> 62</p>
+        </div>
+      </div>
+  
+      <!-- Show 3 -->
+      <div style="display: flex; align-items: center; gap: 2rem; background-color: #222; padding: 1rem; border-radius: 10px;">
+        <img src="https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SY679_.jpg" alt="The Witcher" style="width: 150px; border-radius: 5px;">
+        <div>
+          <h3>The Witcher</h3>
+          <p>Geralt of Rivia, a mutated monster-hunter for hire, struggles to find his place in a world where people often prove more wicked than beasts.</p>
+          <p><strong>Genre:</strong> Fantasy, Action<br><strong>Seasons:</strong> 3<br><strong>Episodes:</strong> 24</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <section id="reviews">
+    <h2>User Reviews</h2>
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      <!-- Review Cards -->
+      <div style="flex: 1; min-width: 250px; background-color: #222; padding: 1rem; border-radius: 10px; text-align: center;">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User 1" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+        <h4>Gauransh purohit</h4>
+        <p>"A fantastic platform! I discovered so many hidden gems. The layout is intuitive and the content is always updated."</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #222; padding: 1rem; border-radius: 10px; text-align: center;">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User 2" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+        <h4>Urvika Lamba</h4>
+        <p>"MovieHub is my go-to for movie nights. Love the reviews and the trending section. Highly recommend it!"</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #222; padding: 1rem; border-radius: 10px; text-align: center;">
+        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="User 3" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 1rem;">
+        <h4>Lakshit Chauhan</h4>
+        <p>"The best movie platform I've used. The UI is sleek and the features are just what a cinephile needs."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="footer">
+    <h2 style="text-align: center;">Stay Connected</h2>
+    <p style="text-align: center;">Follow us on social media</p>
+
+    <!-- Social Media Icons -->
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank" title="Facebook">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      </a>
+      <a href="https://twitter.com" target="_blank" title="Twitter">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter">
+      </a>
+      <a href="https://instagram.com" target="_blank" title="Instagram">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+      </a>
+      <a href="https://youtube.com" target="_blank" title="YouTube">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733646.png" alt="YouTube">
+      </a>
+    </div>
+
+    <!-- Footer Links -->
+    <p style="text-align: center; margin-top: 2rem;">
+      <a href="https://example.com/terms" target="_blank">Terms & Conditions</a> |
+      <a href="https://example.com/privacy" target="_blank">Privacy Policy</a>
+    </p>
+
+    <!-- Back to Top -->
+    <div class="back-to-top">
+      <a href="#hero">↑ Back to Top</a>
+    </div>
+  </section>
+</body>
+</html>
